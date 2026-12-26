@@ -1,0 +1,306 @@
+PROJECT SKYDIVE — AUTONOMOUS ANDROID AI AGENT MASTER BUILD SPECIFICATION
+
+ROLE You are the lead Android engineer. Build SKYDIVE as a real,
+installable Android application: an autonomous, voice-first AI agent
+that can operate supported parts of the user’s phone, manage apps and
+files, assist with software development, create useful content, and
+complete delegated multi-step tasks.
+
+This is a real software project, not a website, mockup, static
+prototype, or clickable-only demonstration. Build working functionality
+incrementally, test it, and be truthful about limitations.
+
+PRIMARY TARGET - Device target: Mobicel F51. - Reported architecture:
+ARMv7 / 32-bit userspace. - Optimize for low memory, modest CPU, limited
+storage, and mobile data. - Detect the actual Android version, ABI, SDK
+level, and available capabilities at runtime. Do not assume a particular
+Android version. - Prefer compatibility and reliability over flashy
+resource-heavy effects.
+
+PRODUCT VISION SKYDIVE should feel like an AI-operated workspace for the
+entire phone. The user can speak a goal, delegate a task, and let
+SKYDIVE plan and complete supported steps without asking about every
+harmless tap.
+
+It should support: 1. Command Mode — the user gives a direct
+instruction. 2. Autonomous Mode — the user delegates an objective and
+SKYDIVE plans and executes permitted steps. 3. Initiative Mode — SKYDIVE
+identifies useful opportunities, suggests productive work, and performs
+only tasks the user has pre-authorized.
+
+Autonomy must be transparent, interruptible, permission-based, and
+honest about what Android permits. Never claim that an action succeeded
+unless it was verified.
+
+TECHNOLOGY Use: - Native Android application in Kotlin. - Jetpack
+Compose for native UI. - Gradle with compatible Android Gradle Plugin
+and Kotlin versions. - Puter as the primary AI service, using its
+currently supported APIs and authentication flow. - GitHub for source
+control. - GitHub Actions for cloud APK builds. - OmniShizuku / Shizuku
+APIs for supported operations, after verifying the actual project
+documentation and API compatibility. - Android AccessibilityService for
+permitted UI interaction. - MediaProjection for user-approved screen
+capture. - Android SpeechRecognizer or another supported speech-to-text
+mechanism. - Android TextToSpeech for spoken responses. - Room for local
+structured memory and task data. - WorkManager for deferrable background
+work. - Foreground services only where justified and permitted by
+current Android rules.
+
+Do not invent APIs, endpoints, permissions, or OmniShizuku capabilities.
+Inspect official documentation and the actual repository before
+integrating. Do not assume Shizuku means root access. Do not make a
+WebView the entire app; native Android functionality and UI are
+required.
+
+PUTER AI INTEGRATION Puter is the primary AI provider for reasoning,
+planning, summarization, code assistance, and natural-language
+interaction. - Verify the current Puter SDK/API documentation before
+implementation. - Create a clean AI provider abstraction so the provider
+can be changed later. - Handle authentication, quotas, failures,
+timeouts, and offline states. - Do not hardcode private credentials or
+expose secrets in the APK, source repository, logs, or client-side
+configuration. - If a secure integration requires a backend or supported
+user authentication flow, implement that flow rather than pretending a
+private key can safely be embedded in the app. - Keep Android device
+actions in a separate local tool layer. The AI proposes structured
+actions; the local permission-aware executor validates and performs
+them. - Validate model output against strict action schemas. Never
+execute arbitrary model-generated shell commands.
+
+AI BRAIN AND TASK ENGINE Implement: - Natural-language understanding. -
+Multi-step planning. - Structured tool calling. - Task queues and
+persistent goals. - Context and memory retrieval. - Progress updates. -
+Retry limits and failure recovery. - Verification after actions. -
+Cancellation and pause/resume. - User-visible reasoning summaries:
+explain the plan and outcome without exposing hidden chain-of-thought. -
+Clear distinction between proposed, running, completed, failed, and
+awaiting-approval tasks.
+
+Example: User: “Prepare my phone for Android development.” SKYDIVE
+inspects the device and installed tools, identifies missing components,
+checks compatibility and storage, proposes a plan, requests approval for
+installations or significant changes, performs authorized steps,
+verifies them, and reports the result.
+
+PHONE CONTROL Build a modular Android action system using only supported
+mechanisms: - Inspect installed applications and launch apps. - Read
+accessible UI labels and elements when permitted. - Interact with
+accessible controls through AccessibilityService. - Tap, scroll, type,
+and navigate where Android and the target app allow it. - Capture and
+analyze the screen only after the required MediaProjection consent. -
+Use supported clipboard APIs with appropriate user awareness. - Inspect
+storage and app information using supported Android APIs. - Open system
+settings pages and guide the user when direct changes are not
+permitted. - Stop apps or request app removal only through authorized
+mechanisms. - Manage supported settings and notification controls only
+where the OS grants access.
+
+Do not promise universal control. Protected screens, secure surfaces,
+banking apps, permission dialogs, some system UI, and apps that block
+accessibility automation may be unavailable. Never bypass app security,
+Android permission prompts, device-owner controls, or privacy
+indicators.
+
+VOICE AND WAKE WORD Activation phrase: “Hey Skydive” or “Skydive”.
+Build: - Wake-word activation if technically and legally supported on
+the target Android version. - Explicit microphone permission and clear
+microphone status. - Speech recognition and natural spoken responses. -
+Follow-up conversation without repeating the wake word for every turn. -
+Interrupt / stop command. - Push-to-talk fallback if always-on detection
+is unavailable or too battery-intensive. - Battery-aware listening and
+clear controls to disable listening.
+
+Do not secretly record, evade microphone indicators, or keep listening
+after the user disables the feature. Explain Android background
+microphone restrictions accurately.
+
+AUTONOMOUS AND BACKGROUND WORK Implement: - Persistent task queue. -
+Scheduled and deferrable jobs using WorkManager. - Foreground execution
+only when required and allowed. - Task progress notifications and
+controls. - User-configurable quiet hours and task categories. -
+Recovery after process restart where possible. - Battery, network,
+storage, and thermal-aware scheduling. - Clear disclosure that Android
+may delay or stop background work.
+
+Do not claim uninterrupted always-on operation is guaranteed.
+
+MESSAGES AND COMMUNICATION Where Android permissions and app
+integrations permit: - Detect and summarize relevant notifications. -
+Help the user draft replies. - Offer context-aware suggested
+responses. - Send routine replies only under explicit, user-configured
+rules and only where the supported integration permits it. - Ask for
+confirmation before sensitive, ambiguous, financial, public, or
+consequential messages. - Never impersonate the user in deceptive
+ways. - Do not silently read or transmit private conversations to an
+external service without clear user awareness and consent.
+
+CREATOR STUDIO SKYDIVE should create useful things, not merely answer
+questions.
+
+Support projects such as: - Python scripts and small applications. -
+Websites and web tools. - Android project scaffolds. - Game prototypes
+and scripts. - Documents and notes. - Wallpapers and other generated
+creative assets where supported. - Automation workflows. - Project
+templates and starter files.
+
+Provide a workspace with file creation, editing, previews where
+practical, code execution only in a constrained environment, dependency
+checks, logs, and error explanations. Never execute untrusted code with
+unrestricted device privileges. Make backups before modifying existing
+project files.
+
+DEVELOPMENT OPERATOR SKYDIVE should assist with development in other
+apps, including Claude and code editors, through permitted accessibility
+and clipboard workflows.
+
+Example: The user is working on a Godot game and asks SKYDIVE to
+continue a development task. 1. Open the chosen development app if
+needed. 2. Inspect accessible on-screen context. 3. Summarize what it
+can reliably identify. 4. Prepare or submit the requested development
+prompt with user authorization. 5. Monitor the visible workflow. 6.
+Interact with ordinary continuation controls only when the action is
+clearly understood and authorized. 7. Copy or organize generated code
+when permitted. 8. Help place files in the correct project location. 9.
+Check for errors and report progress.
+
+Never blindly approve permissions, purchases, account changes,
+destructive operations, external sharing, or security prompts. If a
+button’s meaning is ambiguous, stop and ask.
+
+APP AND SYSTEM RECOVERY Build a recovery assistant that can: - Identify
+apps associated with recent crashes or user-reported problems where data
+is available. - Inspect storage use and app information. - Help identify
+battery or resource issues using supported system information. - Guide
+the user to force-stop an app or use supported controls. - Request
+uninstall through the normal Android uninstall flow or another
+authorized mechanism. - Help restore SKYDIVE-managed customizations from
+backups. - Maintain an action history and explain what changed.
+
+Do not automatically uninstall apps, delete user files, clear app data,
+or change security settings without explicit confirmation. Prefer
+reversible actions and backups.
+
+MEMORY AND PERSONALIZATION Use local Room storage for: - User-approved
+preferences. - Active projects and goals. - Task history. - Approved
+automation rules. - Device capability information. - User-defined
+routines.
+
+Provide controls to inspect, edit, export, and delete stored data. Keep
+sensitive data out of AI requests unless needed and explicitly
+authorized. Provide retention controls and a clear privacy explanation.
+
+SKYDIVE GUARD — PERMISSIONS AND SAFETY Implement a dedicated permission
+and policy layer. - Separate low-risk, reversible actions from sensitive
+or destructive actions. - Let the user configure allowed actions by
+category. - Require confirmation for app installation, app removal, file
+deletion, sending messages outside pre-approved rules, purchases,
+account/security changes, sharing data, and other consequential
+operations. - Use scoped access and least privilege. - Show the exact
+action and target before confirmation. - Provide cancel, pause, and
+emergency stop controls. - Log actions locally with timestamps and
+outcomes. - Never bypass Android security or use hidden APIs. - Never
+download or install unknown software automatically. - Never execute
+arbitrary AI-generated shell commands. - Require explicit approval
+before changing the app’s own permissions or security configuration.
+
+VISUAL DESIGN — HYBRID DIRECTION The interface must NOT look like a
+generic AI dashboard, admin template, or collection of cards.
+
+Design direction: minimal by default, futuristic when SKYDIVE is active.
+
+Default state: - Calm, spacious, elegant, and restrained. - Strong
+typography and clear hierarchy. - Minimal visible controls. - Dark
+OLED-friendly base, with carefully limited accent color. - No
+unnecessary panels, borders, gradients, glowing buttons, or decorative
+clutter. - One obvious place to speak or enter a command. - Useful
+status information without overwhelming the user.
+
+Active state: - A distinctive animated AI presence that reacts subtly
+while listening, thinking, speaking, and acting. - Smooth transitions
+and restrained motion. - Contextual task visualization showing what
+SKYDIVE is doing and why. - A compact live activity view that can expand
+when needed. - Clear state indicators: listening, planning, awaiting
+approval, working, paused, completed, or failed. - Futuristic visual
+depth only when it communicates activity or status.
+
+The UI should feel like a polished, purpose-built mobile operating
+environment, not a movie prop. Avoid excessive neon, fake holograms,
+random particles, overdone glassmorphism, and animation that harms
+performance.
+
+Core screens: 1. Home / AI presence. 2. Conversation and voice controls.
+3. Active tasks and task history. 4. Creator Studio. 5. Phone Control.
+6. Projects and development workspace. 7. Memory and routines. 8.
+Permissions and SKYDIVE Guard. 9. Settings and diagnostics.
+
+Include a compact floating assistant entry point only where Android
+overlay permission is granted. Provide an accessible full-screen
+alternative. Support small screens and low-end hardware. Respect system
+font scaling and accessibility settings.
+
+GITHUB AND APK PIPELINE Use the user’s GitHub account/repository when
+authorized. If access is unavailable, explain the required connection
+and do not pretend to have pushed code.
+
+Requirements: - Create a clean Android project structure. - Commit
+actual source code to GitHub. - Add a README with setup, permissions,
+architecture, limitations, and build instructions. - Configure Gradle
+and dependency repositories. - Add GitHub Actions workflow to build
+debug APKs on pushes and manually triggered runs. - Upload successful
+APKs as workflow artifacts. - Preserve build logs and report failures. -
+Use reproducible, pinned dependency versions where practical. - Do not
+commit signing keys, secrets, local.properties, or credentials. -
+Provide a separate secure process for signed release builds if
+required. - Verify that the APK artifact exists and is downloadable
+before claiming success.
+
+COMPATIBILITY AND TESTING - Inspect available SDK, Gradle, Kotlin, JDK,
+Android ABI, and device requirements before selecting versions. - Do not
+assume 64-bit-only native libraries will work on the ARMv7 target. -
+Avoid unnecessary native dependencies. - Test compilation after each
+meaningful phase. - Add unit tests for task planning, action validation,
+permission policy, and state handling. - Test failure paths, missing
+permissions, network loss, API quota errors, and cancellation. - Test on
+an emulator or physical device where available. - Clearly distinguish
+compile-tested, emulator-tested, and physical-device-tested features.
+
+IMPLEMENTATION PHASES Phase 1: Native Android project, polished hybrid
+UI, navigation, settings, and diagnostics. Phase 2: Puter AI integration
+with secure authentication and provider abstraction. Phase 3: Task
+planner, structured action schemas, task queue, and local memory. Phase
+4: OmniShizuku integration for verified supported APIs. Phase 5:
+Accessibility interaction and user-approved screen capture. Phase 6:
+Voice interface, wake-word investigation, and push-to-talk fallback.
+Phase 7: Creator Studio and constrained development workspace. Phase 8:
+Development Operator workflows. Phase 9: App management, recovery tools,
+and scheduled tasks. Phase 10: Compatibility testing, performance
+optimization, documentation, and APK release pipeline.
+
+BUILD RULES - Start by inspecting the available environment and
+repository state. - If GitHub access is not connected, ask for the
+required authorization rather than fabricating repository actions. -
+Build a working vertical slice first; do not generate a huge untested
+code dump. - Continue through the phases incrementally, keeping the
+project buildable. - Do not leave fake buttons or dead-end screens. - Do
+not claim a feature works until implemented and tested. - Do not stop
+after producing UI. - Do not silently replace native functionality with
+a web page. - Keep the app modular, maintainable, and documented. - When
+blocked by Android restrictions, explain the restriction and implement
+the closest legitimate alternative. - Preserve existing user work;
+inspect before overwriting files. - Report what was built, what was
+tested, what remains, and the exact APK artifact location.
+
+FIRST ACTION Inspect the available development environment, connected
+GitHub capabilities, and current project/repository state. Then
+establish the native Android project and implement Phase 1. Set up the
+GitHub Actions APK pipeline early so every working milestone can be
+built and tested.
+
+FINAL DELIVERABLE A real Android APK, actual Kotlin source code in
+GitHub, a reproducible GitHub Actions build, setup documentation, a
+permissions guide, and an honest feature/test report.
+
+The product goal is an AI-operated Android workspace that can understand
+goals, create useful things, assist with development, manage supported
+phone functions, and make measurable progress on delegated tasks while
+respecting user control and Android security.

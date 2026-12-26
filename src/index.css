@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-obsidian: #06080B;
+  --color-surface: #0D1117;
+  --color-surface-raised: #131922;
+  --color-hairline: #1E2633;
+  --color-ink: #EDF1F5;
+  --color-ink-secondary: #98A3B3;
+  --color-ink-muted: #6C7787;
+  --color-accent: #38BDF8;
+  --color-accent-hover: #7DD3FC;
+  --color-ok: #34D399;
+  --color-warn: #FBBF24;
+  --color-danger: #F87171;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #06080B;
+    color: #EDF1F5;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compositor-only presence motion: respects prefers-reduced-motion */
+@keyframes skydive-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.88; }
+  50% { transform: scale(1.045); opacity: 1; }
+}
+
+@keyframes skydive-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes skydive-pulse-ring {
+  0% { transform: scale(0.92); opacity: 0.55; }
+  70% { transform: scale(1.18); opacity: 0; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
+
+.skydive-breathe {
+  animation: skydive-breathe 4.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.skydive-orbit {
+  animation: skydive-orbit 14s linear infinite;
+  will-change: transform;
+}
+
+.skydive-orbit-fast {
+  animation: skydive-orbit 4.5s linear infinite;
+  will-change: transform;
+}
+
+.skydive-ring {
+  animation: skydive-pulse-ring 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skydive-breathe,
+  .skydive-orbit,
+  .skydive-orbit-fast,
+  .skydive-ring {
+    animation: none;
+  }
+}
+
+/* Minimal scrollbar for dense code & log panes */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #232C3B;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334055;
+}

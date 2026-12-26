@@ -1,0 +1,6 @@
+{
+  "name": "SKYDIVE",
+  "description": "Autonomous voice-first Android AI agent workspace, task planner, safety guard, and native Kotlin/Jetpack Compose project builder targeting Mobicel F51 (ARMv7).",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

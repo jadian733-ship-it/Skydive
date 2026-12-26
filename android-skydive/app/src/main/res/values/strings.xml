@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">SKYDIVE</string>
+    <string name="accessibility_label">SKYDIVE Assistant Control</string>
+    <string name="accessibility_description">Lets SKYDIVE inspect accessible UI labels and perform user-approved taps, scrolling, and navigation. Never bypasses Android permissions, secure screens, or banking apps.</string>
+</resources>
